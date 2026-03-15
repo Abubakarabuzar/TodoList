@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To DO App</title>
+</head>
+<body>
+    <link rel="stylesheet" href="todo.css">
+    <div class="container">
+        <h1>To Do list
+            <img src="image.png" alt=""></h1>
+            <div class="input">
+                <input type="text" id="inputfield" placeholder="Add your task">
+                <button class="btn">Add Task</button>
+            </div>
+            <ul class="listitem">
+                <li class="checked">Task 1</li>
+                <li>Task 2</li>
+                <li>Task 3</li>
+            </ul>
+            <script>
+                const btnEle = document.querySelector(".btn")
+                const inputfield = document.querySelector("#inputfield")
+                const taskele = document.querySelector(".listitem")
+                btnEle.addEventListener("click", ()=>{
+                   if(inputfield.value === ""){
+                    alert("Please add your task first")
+                   }else{
+                    let listele = document.createElement("li")
+                    listele.textContent = inputfield.value
+                    taskele.appendChild(listele)
+
+                    let spanele = document.createElement("span")
+                    spanele.textContent = "\u00d7"
+                    listele.appendChild(spanele)
+                   }
+                   inputfield.value = ""
+                   saveELe()
+                })
+
+                taskele.addEventListener("click", (e)=>{
+                    if(e.target.tagName = "Li"){
+                        e.target.classList.toggle("checked")
+                        saveELe()
+                    }
+                    
+                    if(e.target.tagName == "SPAN"){
+                        e.target.parentElement.remove()
+                        saveELe() 
+                    }
+                    
+                })
+                function saveELe(){
+                    localStorage.setItem("task", taskele.innerHTML)
+                }
+                function getELe(){
+                    taskele.innerHTML = localStorage.getItem("task")
+                }
+                
+            </script>
+    </div>
+    
+</body>
+</html>
